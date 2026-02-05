@@ -1,9 +1,11 @@
 /*
   Trombinoscope – Random selection of 1..N people with a single button
+  Board: 
+    - Arduino Micro (ATMEGA 32U4)
   Hardware:
     - NeoPixel strip/panel (WS2812/WS2813) driven by Adafruit_NeoPixel
     - 1 push button wired to BUTTON_PIN (with INPUT_PULLUP)
-    - 11 “persons” represented by 11 LEDs on the strip
+    - X “persons” represented by X LEDs on the strip
 
   Behavior:
     - IDLE: rainbow animation on the "person" LEDs.
@@ -28,15 +30,15 @@
   Author: Original code + cleanup and structuring by ChatGPT
 */
 
-#include <Adafruit_NeoPixel.h>
+#include "Adafruit_NeoPixel.h"
 
 // ========================== GENERAL CONFIG ==========================
-#define LED_PIN          4              // Data pin for the LED strip
+#define LED_PIN          15              // Data pin for the LED strip
 #define NUM_LEDS         30             // Total number of LEDs on the strip/panel
-#define BUTTON_PIN       6              // Button with INPUT_PULLUP (active LOW)
+#define BUTTON_PIN       16              // Button with INPUT_PULLUP (active LOW)
 
 // List of LEDs representing the people (indices on the strip)
-const uint16_t UsedLEDs[] = {0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20};
+const uint16_t UsedLEDs[] = {0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20,22,24};
 const uint8_t  PEOPLE_NB    = sizeof(UsedLEDs) / sizeof(UsedLEDs[0]);
 
 // Timing constants (tune to taste)
@@ -214,6 +216,9 @@ void setup() {
   strip.begin();
   strip.clear();
   strip.show();
+  Serial.begin(115200);
+  Serial.println("yo");
+  Serial.println(PEOPLE_NB);
 
   // Safety: ensure indices fit in strip
   for (uint8_t i = 0; i < PEOPLE_NB; i++) {
@@ -227,6 +232,7 @@ void setup() {
 }
 
 void loop() {
+  //Serial.println(PEOPLE_NB);
   nowMs = millis();
   uint8_t btn = pollButton();
 
